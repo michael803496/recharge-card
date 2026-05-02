@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <style>
+        * {
+            box-sizing: border-box;
+            padding: 0;
+            margin: 0;
+        }
+
+        body {
+            width: 100%;
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            background: #fafafa;
+        }
+
+        #cont {
+            width: min(1100px, 100%);
+            margin: 2rem auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1.5rem;
+            background: #f0f0f0;
+            padding: 20px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #c74ffe;
+            outline: none;
+        }
+
+        .btn:hover {
+            background: darkblue;
+        }
+
+        #first,
+        #second {
+            width: 48%;
+            min-width: 280px;
+        }
+
+        .form-group {
+            margin-block: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #bb2f7a;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .btn {
+            background: blue;
+            color: white;
+            width: 40%;
+            min-width: 140px;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        .btn:hover,
+        .btn-one:hover {
+            background: darkblue;
+        }
+
+        .table-wrapper {
+            width: min(1100px, 100%);
+            margin: 2rem auto;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            min-width: 720px;
+            background: #fff;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            border-collapse: collapse;
+            overflow: hidden;
+            cursor: pointer;
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 1rem;
+        }
+
+        th {
+            color: purple;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f5f5f5;
+        }
+
+        .delete-btn {
+            background: red;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: darkred;
+        }
+
+        .btn-one {
+            background: blue;
+            color: white;
+            width: 100%;
+            padding: 0.75rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        .btn-one:hover {
+            background: darkblue;
+        }
+
+        @media (max-width: 860px) {
+            #cont {
+                flex-direction: column;
+                padding: 16px;
+                gap: 1rem;
+            }
+
+            #first,
+            #second {
+                width: 100%;
+            }
+
+            .btn,
+            .btn-one {
+                width: 100%;
+            }
+
+            .form-group {
+                font-size: 1.2rem;
+            }
+
+            h3 {
+                font-size: 1.7rem;
+                margin: 1.5rem auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+
+    <h3 style="text-align: center;
+         font-family:Arial, Helvetica, sans-serif; font-size: 2rem; margin: 2% auto; color: #c74ffe;"> Recharge Card
+        Generator</h3>
+
+    <div id="cont">
+
+        <div id="first">
+            <div id="studentForm" class="parent-div">
+                <div class="form-group">
+                    <label for="name">Network</label>
+                    <select type="text" id="network" placeholder="" required>
+                        <option value="">Select Network</option>
+                        <option value="MTN" id="mtn">MTN</option>
+                        <option value="GLO" id="glo">GLO</option>
+                        <option value="Airtel" id="airtel">Airtel</option>
+                        <option value="9mobile" id="9mobile">9mobile</option>
+
+                    </select>
+                    <div class="form-group">
+                        <label for="amt">Amount</label>
+                        <select id="amount" required>
+                            <option value="">Select Amount</option>
+                            <option value="100">100</option>
+                            <option value="200">200</option>
+                            <option value="300">300</option>
+                            <option value="400">400</option>
+                            <option value="500">500</option>
+                            <option value="800">800</option>
+                            <option value="1000">1000</option>
+                        </select>
+                        <div class="form-group">
+                            <label for="number">Recharge Code</label>
+                            <input id="generate" type="tel"
+                                placeholder="Code will be displayed here" required>
+                        </div>
+                    </div>
+                    <div>
+                        <button class="btn" onclick="generateCode()">Generate</button>
+                        <button class="btn" onclick="saveRecharge()">Save</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div id="second">
+            <div class="form-group">
+                <label for="number">Pin</label>
+                <input type="tel" id="code" placeholder="Enter Pin" required>
+                <div>
+                    <button class="btn-one" onclick="generatePin()">Generate</button>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="">Search</label>
+                <input type="tel" id="codetwo" placeholder="Enter Your Search here" required>
+            </div>
+        </div>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>S/N</th>
+                <th>Network</th>
+                <th>Amount</th>
+                <th>Pin</th>
+                <th>Recharge Code</th>
+                <th>Status</th>
+                <th>Date Used</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+
+
+        </tbody>
+        </table>
+    </div>
+    <script>
+        let userNetwork = document.getElementById('network');
+        let userAmount = document.getElementById('amount');
+        let generateInp = document.getElementById('generate');
+        let displayUser = document.getElementById('tableBody');
+
+        let users = [];
+
+        // Load data from localStorage on page load
+        window.addEventListener('DOMContentLoaded', function () {
+            const savedUsers = localStorage.getItem('users');
+            if (savedUsers) {
+                users = JSON.parse(savedUsers);
+                displayUsers();
+            }
+        });
+
+        function generateCode() {
+
+            let randomNumber = "";
+
+            for (let i = 0; i < 12; i++) {
+                randomNumber += Math.floor(Math.random() * 10);
+            }
+
+            generateInp.value = randomNumber;
+        }
+
+        function saveRecharge() {
+
+            let network = userNetwork.value;
+            let amount = userAmount.value;
+            let networkCode = generateInp.value;
+
+            if (!network || !amount || !networkCode) {
+                alert("Please select network, amount and generate code.");
+                return;
+            }
+
+            let rechargeCode = "";
+
+            if (network == "MTN") {
+                rechargeCode = `*555*${networkCode}#`
+            }
+            else if (network == "GLO") {
+                rechargeCode = `*126*${networkCode}#`
+            }
+            else if (network == "Airtel") {
+                rechargeCode = `*123*${networkCode}#`
+            }
+            else if (network == "9mobile") {
+                rechargeCode = `*222*${networkCode}#`
+            }
+
+            let person = {
+                networkProvider: network,
+                networkAmount: amount,
+                pin: networkCode,
+                recharge: rechargeCode,
+                status: "Unused",
+                dateCreated: new Date().toLocaleDateString(),
+                dateUsed: ""
+            }
+
+            users.push(person);
+            localStorage.setItem('users', JSON.stringify(users));
+
+            displayUsers();
+
+            generateInp.value = "";
+            userNetwork.value = "";
+            userAmount.value = "";
+        }
+
+        function displayUsers() {
+
+            displayUser.innerHTML = "";
+
+            users.forEach((user, index) => {
+
+                displayUser.innerHTML += `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${user.networkProvider}</td>
+                <td>${user.networkAmount}</td>
+                <td>${user.pin}</td>
+                <td>${user.recharge}</td>
+                <td style="color:${user.status === "Used" ? "green" : "red"}">
+                    ${user.status}
+                </td>
+                <td>
+                    ${user.status === "Used" ? user.dateUsed : "-"}
+                </td>
+                <td>
+                    <button class="delete-btn" onclick="remove(${index})">
+                        Delete
+                    </button>
+                </td>
+            </tr>
+        `
+                // localStorage.setItem('users', JSON.stringify(users));
+            });
+        }
+
+
+        function generatePin() {
+
+            let enteredCode = document.getElementById("code").value.trim();
+
+            if (!enteredCode) {
+                alert("Enter Recharge Code");
+                return;
+            }
+
+            let found = false;
+
+            users.forEach((user) => {
+
+                if (user.recharge === enteredCode && user.status === "Unused") {
+                    user.status = "Used";
+                    user.dateUsed = new Date().toLocaleDateString();
+                    found = true;
+                }
+            });
+
+            if (!found) {
+                alert("Invalid or Already Used Recharge Code");
+            } else {
+                alert("Recharge Successful ✅, Please come and patronize us next time");
+            }
+
+            localStorage.setItem('users', JSON.stringify(users));
+            displayUsers();
+
+            document.getElementById("code").value = "";
+        }
+
+        function remove(index) {
+            users.splice(index, 1);
+            localStorage.setItem('users', JSON.stringify(users));
+            displayUsers();
+        }
+        let data = localStorage.getItem('users')
+        if (data) {
+            users = JSON.parse(data);
+            displayUsers()
+        }
+    </script>
+
+</body>
+
+</html>
